@@ -1,13 +1,13 @@
 package com.example.tapam_002.repositori
 
-interface ContainerApp {
+interface AppContainer {
     val repositoryAuth: RepositoryAuth
     val repositoryProduk: RepositoryProduk
     val repositoryPengirim: RepositoryPengirim
     val repositoryPengiriman: RepositoryPengiriman
 }
 
-class ContainerAppImpl : ContainerApp {
+class ContainerApp : AppContainer {
     override val repositoryAuth: RepositoryAuth by lazy {
         NetworkRepositoryAuth()
     }
