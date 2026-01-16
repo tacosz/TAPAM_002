@@ -51,7 +51,13 @@ interface ApiService {
 
     @POST("api/pengiriman")
     suspend fun createPengiriman(@Body request: PengirimanRequest): ApiResponse<Any>
-    
-    // Note: Backend tidak menyediakan UPDATE/DELETE untuk pengiriman
-    // Pengiriman bersifat immutable setelah dibuat
+
+    @PUT("api/pengiriman/{id}")
+    suspend fun updatePengiriman(
+        @Path("id") id: Int,
+        @Body request: PengirimanRequest
+    ): ApiResponse<Any>
+
+    @DELETE("api/pengiriman/{id}")
+    suspend fun deletePengiriman(@Path("id") id: Int): ApiResponse<Any>
 }
