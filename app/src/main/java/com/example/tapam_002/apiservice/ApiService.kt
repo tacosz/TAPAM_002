@@ -49,6 +49,9 @@ interface ApiService {
     @GET("api/pengiriman")
     suspend fun getAllPengiriman(): ApiResponse<List<Pengiriman>>
 
+    @GET("api/pengiriman/{id}")
+    suspend fun getPengirimanById(@Path("id") id: Int): ApiResponse<Pengiriman>
+
     @POST("api/pengiriman")
     suspend fun createPengiriman(@Body request: PengirimanRequest): ApiResponse<Any>
 

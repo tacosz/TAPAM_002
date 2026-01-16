@@ -32,6 +32,45 @@ const getAllPengiriman = (req, res) => {
     });
 };
 
+const getPengirimanById = (req, res) => {
+    const { id } = req.params;
+    const query = `
+        SELECT 
+            pg.id_pengiriman,
+            pg.id_produk,
+            p.nama_produk,
+            pg.id_pengirim,
+            pen.nama_pengirim,
+            pg.jumlah_dikirim,
+            pg.tanggal_pengiriman
+        FROM pengiriman pg
+        INNER JOIN produk p ON pg.id_produk = p.id_produk
+        INNER JOIN pengirim pen ON pg.id_pengirim = pen.id_pengirim
+        WHERE pg.id_pengiriman = ?
+    `;
+
+    db.query(query, [id], (err, results) => {
+        if (err) {
+            console.error('Error get pengiriman detail:', err);
+            return res.status(500).json({
+                success: false,
+                message: 'Gagal mengambil detail pengiriman'
+            });
+        }
+        if (results.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Data pengiriman tidak ditemukan'
+            });
+        }
+        res.json({
+            success: true,
+            message: 'Detail pengiriman berhasil dimuat',
+            data: results[0]
+        });
+    });
+};
+
 const createPengiriman = (req, res) => {
     const { id_produk, id_pengirim, jumlah_dikirim } = req.body;
 
@@ -372,6 +411,7 @@ const deletePengiriman = (req, res) => {
 
 module.exports = {
     getAllPengiriman,
+    getPengirimanById,
     createPengiriman,
     updatePengiriman,
     deletePengiriman
