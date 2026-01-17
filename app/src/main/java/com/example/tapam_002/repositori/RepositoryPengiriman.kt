@@ -4,13 +4,14 @@ import com.example.tapam_002.apiservice.RetrofitClient
 import com.example.tapam_002.modeldata.ApiResponse
 import com.example.tapam_002.modeldata.Pengiriman
 import com.example.tapam_002.modeldata.PengirimanRequest
+import com.example.tapam_002.modeldata.SimpleResponse
 
 interface RepositoryPengiriman {
     suspend fun getAllPengiriman(): ApiResponse<List<Pengiriman>>
     suspend fun getPengirimanById(id: Int): ApiResponse<Pengiriman>
-    suspend fun createPengiriman(idProduk: Int, idPengirim: Int, jumlahDikirim: Int): ApiResponse<Any>
-    suspend fun updatePengiriman(id: Int, idProduk: Int, idPengirim: Int, jumlahDikirim: Int): ApiResponse<Any>
-    suspend fun deletePengiriman(id: Int): ApiResponse<Any>
+    suspend fun createPengiriman(idProduk: Int, idPengirim: Int, jumlahDikirim: Int): ApiResponse<SimpleResponse>
+    suspend fun updatePengiriman(id: Int, idProduk: Int, idPengirim: Int, jumlahDikirim: Int): ApiResponse<SimpleResponse>
+    suspend fun deletePengiriman(id: Int): ApiResponse<SimpleResponse>
 }
 
 class NetworkRepositoryPengiriman : RepositoryPengiriman {
@@ -36,7 +37,7 @@ class NetworkRepositoryPengiriman : RepositoryPengiriman {
         idProduk: Int,
         idPengirim: Int,
         jumlahDikirim: Int
-    ): ApiResponse<Any> {
+    ): ApiResponse<SimpleResponse> {
         return try {
             val request = PengirimanRequest(idProduk, idPengirim, jumlahDikirim)
             apiService.createPengiriman(request)
@@ -50,7 +51,7 @@ class NetworkRepositoryPengiriman : RepositoryPengiriman {
         idProduk: Int,
         idPengirim: Int,
         jumlahDikirim: Int
-    ): ApiResponse<Any> {
+    ): ApiResponse<SimpleResponse> {
         return try {
             val request = PengirimanRequest(idProduk, idPengirim, jumlahDikirim)
             apiService.updatePengiriman(id, request)
@@ -59,7 +60,7 @@ class NetworkRepositoryPengiriman : RepositoryPengiriman {
         }
     }
 
-    override suspend fun deletePengiriman(id: Int): ApiResponse<Any> {
+    override suspend fun deletePengiriman(id: Int): ApiResponse<SimpleResponse> {
         return try {
             apiService.deletePengiriman(id)
         } catch (e: Exception) {

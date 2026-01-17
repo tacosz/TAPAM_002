@@ -24,41 +24,25 @@ object RetrofitClient {
      * - Pastikan backend sudah running di port 3000
      * - Jangan gunakan "localhost" atau "127.0.0.1" (hanya untuk emulator)
      */
-    private const val BASE_URL = "http://192.168.x.x:3000/"
-    
-    /**
-     * Json configuration untuk Kotlinx Serialization
-     * ignoreUnknownKeys = true untuk menangani field yang tidak didefinisikan di data class
-     */
+    private const val BASE_URL = "http://172.20.10.2:3000/"
+
     private val json = Json {
         ignoreUnknownKeys = true
         isLenient = true
         coerceInputValues = true
     }
-    
-    /**
-     Logging Interceptor untuk debugging
-     Menampilkan request/response di Logcat
-     Set level ke NONE untuk production
-     */
+
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY // BODY = detail lengkap
     }
-    
-    /**
-     * OkHttp Client dengan interceptor dan timeout configuration
-     */
+
     private val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
         .connectTimeout(30, TimeUnit.SECONDS) // Timeout koneksi
         .readTimeout(30, TimeUnit.SECONDS)    // Timeout baca data
         .writeTimeout(30, TimeUnit.SECONDS)   // Timeout kirim data
         .build()
-    
-    /**
-     * Retrofit instance dengan lazy initialization
-     * Hanya akan dibuat saat pertama kali digunakan
-     */
+
     private val retrofit: Retrofit by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
@@ -66,11 +50,6 @@ object RetrofitClient {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
     }
-    
-    /**
-     * API Service instance
-     * Lazy initialization untuk efisiensi memori
-     */
     val apiService: ApiService by lazy {
         retrofit.create(ApiService::class.java)
     }

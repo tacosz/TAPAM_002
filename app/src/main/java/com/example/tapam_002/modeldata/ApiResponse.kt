@@ -36,3 +36,8 @@ data class DashboardData(
     val totalPengiriman: Int
 )
 
+@Serializable
+data class SimpleResponse(
+    @SerialName("message")
+    val message: String = ""
+)

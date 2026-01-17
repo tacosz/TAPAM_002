@@ -16,6 +16,7 @@ import com.example.tapam_002.modeldata.Produk
 import com.example.tapam_002.viewmodel.ProdukViewModel
 import com.example.tapam_002.viewmodel.ProdukUiState
 import androidx.compose.foundation.text.KeyboardOptions
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,8 +28,17 @@ fun HalamanProduk(
     var showEditDialog by remember { mutableStateOf(false) }
     var selectedProduk by remember { mutableStateOf<Produk?>(null) }
     var showDeleteDialog by remember { mutableStateOf<Produk?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight(Alignment.Top)
+            )
+        },
         topBar = {
             TopAppBar(
                 title = { Text("Kelola Produk") },
@@ -127,12 +137,22 @@ fun HalamanProduk(
         ProdukDialog(
             title = "Edit Produk",
             produk = selectedProduk,
-            onDismiss = { showEditDialog = false },
+            onDismiss = {showEditDialog = false },
             onConfirm = { nama, jumlah ->
-                viewModel.updateProduk(selectedProduk!!.idProduk, nama, jumlah) {
-                    showEditDialog = false
-                    selectedProduk = null
-                }
+                viewModel.updateProduk(
+                    id = selectedProduk!!.idProduk,
+                    nama = nama,
+                    jumlah = jumlah,
+                    onSuccess = {
+                        showEditDialog = false
+                        selectedProduk = null
+                    },
+                    onError = { error ->
+                        kotlinx.coroutines.MainScope().launch {
+                            snackbarHostState.showSnackbar(error)
+                        }
+                    }
+                )
             }
         )
     }
@@ -145,7 +165,14 @@ fun HalamanProduk(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.deleteProduk(produk.idProduk)
+                        viewModel.deleteProduk(
+                            id = produk.idProduk,
+                            onError = { error ->
+                                kotlinx.coroutines.MainScope().launch {
+                                    snackbarHostState.showSnackbar(error)
+                                }
+                            }
+                        )
                         showDeleteDialog = null
                     }
                 ) {
@@ -241,7 +268,7 @@ fun ProdukDialog(
                         onConfirm(nama, qty)
                     }
                 },
-                enabled = nama.isNotBlank() && jumlah.toIntOrNull() != null && jumlah.toInt() > 0
+                enabled = nama.isNotBlank() && (jumlah.toIntOrNull() ?: 0) > 0
             ) {
                 Text("Simpan")
             }

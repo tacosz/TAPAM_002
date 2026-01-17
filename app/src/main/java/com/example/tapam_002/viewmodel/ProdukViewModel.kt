@@ -50,20 +50,26 @@ class ProdukViewModel(private val repository: RepositoryProduk) : ViewModel() {
         }
     }
 
-    fun updateProduk(id: Int, nama: String, jumlah: Int, onSuccess: () -> Unit) {
+    fun updateProduk(id: Int, nama: String, jumlah: Int, onSuccess: () -> Unit, onError: (String) -> Unit = {}) {
         viewModelScope.launch {
             val response = repository.updateProduk(id, nama, jumlah)
             if (response.success) {
                 getAllProduk()
                 onSuccess()
+            } else {
+                onError(response.message ?: "Gagal update produk")
             }
         }
     }
 
-    fun deleteProduk(id: Int) {
+    fun deleteProduk(id: Int, onError: (String) -> Unit = {}) {
         viewModelScope.launch {
-            repository.deleteProduk(id)
-            getAllProduk()
+            val response = repository.deleteProduk(id)
+            if (response.success) {
+                getAllProduk()
+            } else {
+                onError(response.message ?: "Gagal menghapus produk")
+            }
         }
     }
 

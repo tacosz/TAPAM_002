@@ -1,13 +1,17 @@
 package com.example.tapam_002.view
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tapam_002.R
 import com.example.tapam_002.viewmodel.LoginViewModel
 import com.example.tapam_002.viewmodel.LoginUiState
 
@@ -35,11 +39,15 @@ fun HalamanLogin(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text(
-                    text = "StockNGo",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.primary
+                Image(
+                    painter = painterResource(id = R.drawable.sng),
+                    contentDescription = "StockNGo Logo",
+                    modifier = Modifier
+                        .fillMaxWidth(0.7f)
+                        .height(80.dp),
+                    contentScale = ContentScale.Fit
                 )
+                
                 Text(
                     text = "Login Admin",
                     style = MaterialTheme.typography.titleMedium,

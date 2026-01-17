@@ -1,5 +1,6 @@
 package com.example.tapam_002.view
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -7,8 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.tapam_002.R
 import com.example.tapam_002.viewmodel.HomeViewModel
 import com.example.tapam_002.viewmodel.HomeUiState
 
@@ -24,7 +28,14 @@ fun HalamanHome(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Dashboard StockNGo") },
+                title = {
+                    Image(
+                        painter = painterResource(id = R.drawable.sng),
+                        contentDescription = "StockNGo Logo",
+                        modifier = Modifier.height(32.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                },
                 actions = {
                     IconButton(onClick = { viewModel.loadDashboard() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh")

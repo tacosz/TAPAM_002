@@ -23,10 +23,10 @@ interface ApiService {
     suspend fun updateProduk(
         @Path("id") id: Int,
         @Body request: ProdukRequest
-    ): ApiResponse<Any>
+    ): ApiResponse<SimpleResponse>
 
     @DELETE("api/produk/{id}")
-    suspend fun deleteProduk(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun deleteProduk(@Path("id") id: Int): ApiResponse<SimpleResponse>
 
     @GET("api/pengirim")
     suspend fun getAllPengirim(): ApiResponse<List<Pengirim>>
@@ -41,10 +41,10 @@ interface ApiService {
     suspend fun updatePengirim(
         @Path("id") id: Int,
         @Body request: PengirimRequest
-    ): ApiResponse<Any>
+    ): ApiResponse<SimpleResponse>
 
     @DELETE("api/pengirim/{id}")
-    suspend fun deletePengirim(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun deletePengirim(@Path("id") id: Int): ApiResponse<SimpleResponse>
 
     @GET("api/pengiriman")
     suspend fun getAllPengiriman(): ApiResponse<List<Pengiriman>>
@@ -53,14 +53,14 @@ interface ApiService {
     suspend fun getPengirimanById(@Path("id") id: Int): ApiResponse<Pengiriman>
 
     @POST("api/pengiriman")
-    suspend fun createPengiriman(@Body request: PengirimanRequest): ApiResponse<Any>
+    suspend fun createPengiriman(@Body request: PengirimanRequest): ApiResponse<SimpleResponse>
 
     @PUT("api/pengiriman/{id}")
     suspend fun updatePengiriman(
         @Path("id") id: Int,
         @Body request: PengirimanRequest
-    ): ApiResponse<Any>
+    ): ApiResponse<SimpleResponse>
 
     @DELETE("api/pengiriman/{id}")
-    suspend fun deletePengiriman(@Path("id") id: Int): ApiResponse<Any>
+    suspend fun deletePengiriman(@Path("id") id: Int): ApiResponse<SimpleResponse>
 }
